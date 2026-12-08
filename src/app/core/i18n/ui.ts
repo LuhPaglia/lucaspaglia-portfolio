@@ -38,8 +38,8 @@ export const ui = {
     },
     skills: { pt: 'Habilidades', en: 'Skills' },
     skillsLead: {
-      pt: 'O que está em produção, e o que eu discuto numa entrevista',
-      en: 'What is in production, and what I will discuss in an interview',
+      pt: 'As ferramentas que uso no dia a dia',
+      en: 'The tools I work with every day',
     },
     contact: { pt: 'Contato', en: 'Contact' },
     contactLead: {
