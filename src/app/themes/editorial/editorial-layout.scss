@@ -1,0 +1,715 @@
+/* Minimal Editorial — serif display, hairline rules, print-inspired spacing. */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-height);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.masthead__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.masthead__word {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.masthead__nav {
+  display: flex;
+  gap: 30px;
+
+  a {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+  }
+}
+
+/* ---------- lede ---------- */
+
+.lede {
+  padding: 104px 0 0;
+}
+
+.lede__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.kicker {
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin-bottom: 26px;
+}
+
+.lede__title {
+  font-size: clamp(3rem, 8.5vw, 6.2rem);
+  font-weight: 300;
+  line-height: 0.98;
+}
+
+.lede__text {
+  margin-top: 28px;
+  max-width: 48ch;
+  font-size: 1.12rem;
+  color: var(--text-muted);
+}
+
+.lede__actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 38px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--accent-2);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.2s ease, gap 0.2s ease;
+
+  &:hover {
+    opacity: 0.86;
+    gap: 18px;
+  }
+}
+
+.underlined {
+  font-size: 14px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 3px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.lede__portrait {
+  margin: 0;
+
+  img {
+    width: 100%;
+    /* The `height` attribute on the tag would otherwise beat `aspect-ratio`
+       and stretch the circle into an oval on narrow screens. */
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0;
+  margin: 88px 0 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* The rule sits on the left so every column keeps padding on both sides; the
+   first column drops it to stay flush with the section margin. */
+.facts__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 116px;
+  padding: 22px 28px;
+  border-left: 1px solid var(--border);
+
+  &:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  dt {
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+
+  dd {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+}
+
+/* ---------- chapters ---------- */
+
+.chapter {
+  padding: 104px 0;
+
+  &--tint {
+    background: var(--bg-alt);
+    border-block: 1px solid var(--border);
+  }
+}
+
+/* No bottom rule here: the first row of each section already draws one, and two
+   parallel rules read as an empty band. */
+.chapter__head {
+  margin-bottom: 44px;
+}
+
+.chapter__title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 300;
+}
+
+.chapter__lead {
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+
+/* ---------- about ---------- */
+
+.prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.9fr);
+  gap: 64px;
+}
+
+.prose__body {
+  font-size: 1.22rem;
+  line-height: 1.75;
+  color: var(--text);
+
+  &::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 4.1rem;
+    line-height: 0.82;
+    padding: 6px 12px 0 0;
+    color: var(--accent);
+  }
+}
+
+.prose__aside {
+  border-left: 1px solid var(--border);
+  padding-left: 32px;
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-bottom: 14px;
+  }
+
+  h3 + ul {
+    margin-bottom: 32px;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.93rem;
+  }
+
+  em {
+    color: var(--text-subtle);
+    font-style: normal;
+    font-size: 0.86rem;
+  }
+}
+
+.prose__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  li {
+    display: inline-flex;
+    padding: 5px 12px;
+    border: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+}
+
+/* ---------- experience record ---------- */
+
+.record {
+  display: grid;
+}
+
+.record__row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  padding: 44px 0;
+  border-top: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.record__when {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.record__period {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.record__now {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.record__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  h3 {
+    font-size: 1.65rem;
+    font-weight: 400;
+  }
+}
+
+.record__logos {
+  display: flex;
+  gap: 8px;
+
+  img {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    object-fit: contain;
+    padding: 4px;
+  }
+}
+
+.record__role {
+  margin-top: 8px;
+  font-size: 0.93rem;
+  color: var(--text-subtle);
+
+  /* Separators live in CSS because Angular strips whitespace between spans. */
+  span + span::before {
+    content: '·';
+    margin: 0 8px;
+    color: var(--border-strong);
+  }
+}
+
+.record__summary {
+  margin-top: 18px;
+  color: var(--text-muted);
+}
+
+.record__highlights {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+
+  li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+
+    &::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--border-strong);
+    }
+  }
+}
+
+.record__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+
+  li {
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+}
+
+/* ---------- education ---------- */
+
+.diplomas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.diploma {
+  padding: 36px 32px;
+  border-left: 1px solid var(--border);
+
+  &:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    margin-top: 8px;
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
+  p {
+    margin-top: 10px;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+}
+
+.diploma__degree {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.diploma__place {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+/* ---------- skills ---------- */
+
+.craft__row {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
+  padding: 36px 0;
+  border-top: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  p {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--text-subtle);
+  }
+}
+
+.craft__logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--text);
+    }
+  }
+
+  img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .craft__icon {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    font-size: 15px;
+    color: var(--text-subtle);
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+}
+
+/* ---------- contact ---------- */
+
+/* The copy is capped per element so the links row can still span the full
+   column, matching the rules in the facts and education rows. */
+.reach {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+
+.reach__statement {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.12;
+  max-width: 20ch;
+}
+
+.reach__intro {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.reach .pill {
+  margin-top: 6px;
+}
+
+/* Label and handle are stacked so neither wraps in a narrow column. */
+.reach__links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  justify-self: stretch;
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  a {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 20px 24px;
+    border-left: 1px solid var(--border);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  li:first-child a {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  i {
+    grid-row: 1 / 3;
+    justify-self: center;
+    font-size: 15px;
+  }
+
+  .reach__label {
+    font-size: 0.95rem;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .reach__handle {
+    font-size: 12px;
+    color: var(--text-subtle);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- footer ---------- */
+
+.colophon {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+}
+
+.colophon__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1040px) {
+  .lede__inner,
+  .prose,
+  .record__row,
+  .craft__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lede__portrait {
+    max-width: 260px;
+    margin-inline: auto;
+    order: -1;
+  }
+
+  .prose__aside {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+  }
+
+  .facts__item,
+  .diploma {
+    padding-inline: 20px;
+  }
+}
+
+/* Four contact links no longer fit without truncating their labels. */
+@media (max-width: 860px) {
+  .reach__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reach__links li:nth-child(3) a {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .reach__links li:nth-child(n + 3) a {
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 720px) {
+  .masthead__inner {
+    gap: 20px;
+  }
+
+  .masthead__word {
+    flex: 0 0 auto;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  /* `min-width: 0` lets the flex item shrink so the nav scrolls on its own
+     instead of pushing the page wider than the viewport. */
+  .masthead__nav {
+    min-width: 0;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 13px;
+
+    a {
+      flex: 0 0 auto;
+    }
+  }
+
+  .lede {
+    padding-top: 64px;
+  }
+
+  .chapter {
+    padding: 72px 0;
+  }
+
+  /* One column per row, so the vertical rules become horizontal separators. */
+  .facts,
+  .diplomas,
+  .reach__links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts__item,
+  .diploma,
+  .reach__links a {
+    padding-inline: 0;
+    border-left: none;
+  }
+
+  .facts__item + .facts__item,
+  .diploma + .diploma,
+  .reach__links li + li a {
+    border-top: 1px solid var(--border);
+  }
+
+  .facts__item {
+    min-height: 0;
+    gap: 10px;
+  }
+
+  .record__title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .colophon__inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

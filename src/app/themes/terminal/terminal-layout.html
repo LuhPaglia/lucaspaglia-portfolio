@@ -1,0 +1,313 @@
+<header class="nav">
+  <div class="shell nav__inner">
+    <a class="nav__brand" href="#top">
+      <span class="nav__brand-mark">{{ profile.initials }}</span>
+      <span class="nav__brand-cursor" aria-hidden="true"></span>
+    </a>
+    <nav class="nav__links" [attr.aria-label]="language.t(ui.nav.about)">
+      @for (item of navItems; track item.id) {
+        <a class="nav__link" [href]="'#' + item.id">{{ language.t(item.label) }}</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__grid-lines" aria-hidden="true"></div>
+    <div class="shell hero__inner">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">
+          <span class="hero__prompt">&gt;</span> {{ language.t(ui.hero.eyebrow) }}
+        </p>
+        <h1 class="hero__name">{{ profile.name }}</h1>
+        <p class="hero__tagline">{{ language.t(profile.tagline) }}</p>
+        <p class="hero__intro">{{ language.t(ui.hero.intro) }}</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#contact">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            {{ language.t(ui.hero.ctaContact) }}
+          </a>
+          <a class="btn btn--ghost" [href]="profile.cvUrl" download>
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            {{ language.t(ui.hero.ctaCv) }}
+          </a>
+        </div>
+
+        <ul class="hero__socials">
+          @for (social of profile.socials; track social.id) {
+            <li>
+              <a [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
+                <i [class]="social.icon" aria-hidden="true"></i>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="hero__editor" aria-hidden="true">
+        <div class="editor">
+          <div class="editor__bar">
+            <span class="editor__dot editor__dot--red"></span>
+            <span class="editor__dot editor__dot--amber"></span>
+            <span class="editor__dot editor__dot--green"></span>
+            <span class="editor__file">Profile.java</span>
+          </div>
+          <pre class="editor__code"><code><span class="ln"></span><span class="k">package</span> dev.lucaspaglia;
+<span class="ln"></span>
+<span class="ln"></span><span class="a">&#64;Service</span>
+<span class="ln"></span><span class="k">public class</span> <span class="t">Profile</span> &#123;
+<span class="ln"></span>
+<span class="ln"></span>  <span class="k">private final</span> <span class="t">String</span> name = <span class="s">"{{ profile.name }}"</span>;
+<span class="ln"></span>  <span class="k">private final</span> <span class="t">int</span> years = <span class="n">{{ profile.years }}</span>;
+<span class="ln"></span>  <span class="k">private final</span> <span class="t">String</span> base = <span class="s">"São Paulo, BR"</span>;
+<span class="ln"></span>
+<span class="ln"></span>  <span class="k">private final</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; stack = <span class="t">List</span>.of(
+<span class="ln"></span>      <span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>, <span class="s">"WebFlux"</span>,
+<span class="ln"></span>      <span class="s">"GraphQL"</span>, <span class="s">"MongoDB"</span>, <span class="s">"AWS"</span>);
+<span class="ln"></span>
+<span class="ln"></span>  <span class="c">// available for the next challenge</span>
+<span class="ln"></span>  <span class="k">public</span> <span class="t">String</span> contact() &#123;
+<span class="ln"></span>    <span class="k">return</span> <span class="s">"{{ profile.email }}"</span>;
+<span class="ln"></span>  &#125;
+<span class="ln"></span>&#125;</code></pre>
+          <div class="editor__status">
+            <span class="editor__status-dot"></span> Java · Spring Boot
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <ul class="stats">
+        @for (stat of profile.stats; track stat.value) {
+          <li class="stats__item">
+            <span class="stats__value">{{ stat.value }}</span>
+            <span class="stats__label">{{ language.t(stat.label) }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="shell">
+      <div class="section__head">
+        <h2 class="section__title">{{ language.t(ui.sections.about) }}</h2>
+        <p class="section__lead">{{ language.t(ui.sections.aboutLead) }}</p>
+      </div>
+
+      <div class="about">
+        <figure class="about__figure">
+          <img [src]="profile.avatar" [alt]="profile.name" width="420" height="420" />
+          <figcaption>
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            {{ language.t(profile.location) }}
+          </figcaption>
+        </figure>
+        <div class="about__body">
+          <p class="about__text">{{ language.t(profile.summary) }}</p>
+          <dl class="about__meta">
+            <div>
+              <dt>{{ language.t(ui.labels.languages) }}</dt>
+              <dd>
+                @for (lang of profile.languages; track lang.name.en) {
+                  <span class="chip">
+                    {{ language.t(lang.name) }} · {{ language.t(lang.level) }}
+                  </span>
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>{{ language.t(ui.labels.stack) }}</dt>
+              <dd>
+                @for (tech of currentRole.stack; track tech) {
+                  <span class="chip">{{ tech }}</span>
+                }
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="experience">
+    <div class="shell">
+      <div class="section__head">
+        <h2 class="section__title">{{ language.t(ui.sections.experience) }}</h2>
+        <p class="section__lead">{{ language.t(ui.sections.experienceLead) }}</p>
+      </div>
+
+      <ol class="timeline">
+        @for (job of profile.experience; track job.id) {
+          <li class="timeline__item" [class.is-current]="!job.end">
+            <span class="timeline__marker" aria-hidden="true"></span>
+            <article class="job">
+              <header class="job__head">
+                <div class="job__logos">
+                  @for (logo of job.logos; track logo) {
+                    <img [src]="logo" [alt]="job.company" loading="lazy" />
+                  }
+                </div>
+                <div class="job__ident">
+                  <h3 class="job__role">{{ language.t(job.role) }}</h3>
+                  <p class="job__company">
+                    {{ job.company }}
+                    @if (job.client) {
+                      <span class="job__client">
+                        {{ language.t(ui.labels.via) }} {{ job.client }}
+                      </span>
+                    }
+                  </p>
+                </div>
+                <div class="job__when">
+                  <span class="job__period">{{ period(job) }}</span>
+                  <span class="job__place">{{ language.t(job.location) }}</span>
+                </div>
+              </header>
+
+              <p class="job__summary">{{ language.t(job.summary) }}</p>
+
+              <ul class="job__highlights">
+                @for (highlight of language.tl(job.highlights); track highlight) {
+                  <li>
+                    <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+                    {{ highlight }}
+                  </li>
+                }
+              </ul>
+
+              <ul class="job__stack">
+                @for (tech of job.stack; track tech) {
+                  <li class="chip">{{ tech }}</li>
+                }
+              </ul>
+            </article>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="shell">
+      <div class="section__head">
+        <h2 class="section__title">{{ language.t(ui.sections.education) }}</h2>
+        <p class="section__lead">{{ language.t(ui.sections.educationLead) }}</p>
+      </div>
+
+      <ul class="edu">
+        @for (item of profile.education; track item.id) {
+          <li class="edu__card">
+            <img class="edu__logo" [src]="item.logo" [alt]="item.institution" loading="lazy" />
+            <span class="edu__degree">{{ language.t(item.degree) }}</span>
+            <h3 class="edu__field">{{ language.t(item.field) }}</h3>
+            <p class="edu__institution">{{ item.institution }}</p>
+            <p class="edu__place">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              {{ language.t(item.location) }} · {{ item.period }}
+            </p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="skills">
+    <div class="shell">
+      <div class="section__head">
+        <h2 class="section__title">{{ language.t(ui.sections.skills) }}</h2>
+        <p class="section__lead">{{ language.t(ui.sections.skillsLead) }}</p>
+      </div>
+
+      <div class="skills">
+        @for (group of profile.skills; track group.id) {
+          <article class="skills__group">
+            <header class="skills__head">
+              <span class="skills__icon"><i [class]="group.icon" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="skills__label">{{ language.t(group.label) }}</h3>
+                <p class="skills__blurb">{{ language.t(group.blurb) }}</p>
+              </div>
+            </header>
+            <ul class="skills__items">
+              @for (tech of group.items; track tech.name) {
+                <li class="skills__tech">
+                  @if (tech.logo) {
+                    <img [src]="tech.logo" [alt]="tech.name" loading="lazy" />
+                  } @else {
+                    <i class="skills__tech-icon" [class]="tech.icon" aria-hidden="true"></i>
+                  }
+                  <span>{{ tech.name }}</span>
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="shell">
+      <div class="section__head">
+        <h2 class="section__title">{{ language.t(ui.sections.contact) }}</h2>
+        <p class="section__lead">{{ language.t(ui.sections.contactLead) }}</p>
+      </div>
+
+      <div class="contact">
+        <div class="contact__copy">
+          <p class="contact__intro">{{ language.t(ui.contact.intro) }}</p>
+          <a class="btn btn--solid" [href]="'mailto:' + profile.email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            {{ language.t(ui.hero.ctaContact) }}
+          </a>
+        </div>
+
+        <ul class="contact__list">
+          @for (social of profile.socials; track social.id) {
+            <li>
+              <a class="contact__row" [href]="social.url" target="_blank" rel="noopener">
+                <span class="contact__row-icon"><i [class]="social.icon" aria-hidden="true"></i></span>
+                <span class="contact__row-text">
+                  <strong>{{ social.label }}</strong>
+                  <span>{{ social.handle }}</span>
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </li>
+          }
+          <li>
+            <a class="contact__row" [href]="profile.cvUrl" download>
+              <span class="contact__row-icon"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></span>
+              <span class="contact__row-text">
+                <strong>{{ language.t(ui.labels.resume) }}</strong>
+                <span>{{ language.t(ui.hero.ctaCv) }}</span>
+              </span>
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <span class="contact__row contact__row--static">
+              <span class="contact__row-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+              <span class="contact__row-text">
+                <strong>{{ language.t(ui.labels.location) }}</strong>
+                <span>{{ language.t(profile.location) }}</span>
+              </span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <span>&copy; {{ year }} {{ profile.name }}</span>
+    <span class="footer__meta">{{ language.t(ui.footer.builtWith) }}</span>
+  </div>
+</footer>

@@ -1,0 +1,227 @@
+<header class="masthead">
+  <div class="shell masthead__inner">
+    <a class="masthead__word" href="#top">{{ profile.name }}</a>
+    <nav class="masthead__nav">
+      @for (item of navItems; track item.id) {
+        <a [href]="'#' + item.id">{{ language.t(item.label) }}</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="lede">
+    <div class="shell lede__inner">
+      <div class="lede__copy">
+        <p class="kicker">{{ language.t(profile.tagline) }}</p>
+        <h1 class="lede__title">{{ language.t(profile.headline) }}</h1>
+        <p class="lede__text">{{ language.t(ui.hero.intro) }}</p>
+        <div class="lede__actions">
+          <a class="pill" href="#experience">
+            {{ language.t(ui.hero.ctaWork) }}
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="underlined" [href]="profile.cvUrl" download>
+            {{ language.t(ui.hero.ctaCv) }}
+          </a>
+        </div>
+      </div>
+      <figure class="lede__portrait">
+        <img [src]="profile.avatar" [alt]="profile.name" width="420" height="420" />
+      </figure>
+    </div>
+
+    <div class="shell">
+      <dl class="facts">
+        <div class="facts__item">
+          <dt>{{ language.t(ui.labels.location) }}</dt>
+          <dd>{{ language.t(profile.location) }}</dd>
+        </div>
+        @for (stat of profile.stats; track stat.value) {
+          <div class="facts__item">
+            <dt>{{ language.t(stat.label) }}</dt>
+            <dd>{{ stat.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="chapter" id="about">
+    <div class="shell">
+      <div class="chapter__head">
+        <h2 class="chapter__title">{{ language.t(ui.sections.about) }}</h2>
+        <p class="chapter__lead">{{ language.t(ui.sections.aboutLead) }}</p>
+      </div>
+
+      <div class="prose">
+        <p class="prose__body">{{ language.t(profile.summary) }}</p>
+        <aside class="prose__aside">
+          <h3>{{ language.t(ui.labels.languages) }}</h3>
+          <ul>
+            @for (lang of profile.languages; track lang.name.en) {
+              <li>
+                <span>{{ language.t(lang.name) }}</span>
+                <em>{{ language.t(lang.level) }}</em>
+              </li>
+            }
+          </ul>
+          <h3>{{ language.t(ui.labels.stack) }}</h3>
+          <ul class="prose__tags">
+            @for (tech of currentRole.stack; track tech) {
+              <li>{{ tech }}</li>
+            }
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter--tint" id="experience">
+    <div class="shell">
+      <div class="chapter__head">
+        <h2 class="chapter__title">{{ language.t(ui.sections.experience) }}</h2>
+        <p class="chapter__lead">{{ language.t(ui.sections.experienceLead) }}</p>
+      </div>
+
+      <ol class="record">
+        @for (job of profile.experience; track job.id) {
+          <li class="record__row">
+            <div class="record__when">
+              <span class="record__period">{{ period(job) }}</span>
+              @if (!job.end) {
+                <span class="record__now">{{ language.t(ui.labels.present) }}</span>
+              }
+            </div>
+            <div class="record__body">
+              <div class="record__title">
+                <h3>{{ job.company }}</h3>
+                <div class="record__logos">
+                  @for (logo of job.logos; track logo) {
+                    <img [src]="logo" [alt]="job.company" loading="lazy" />
+                  }
+                </div>
+              </div>
+              <p class="record__role">
+                <span>{{ language.t(job.role) }}</span>
+                @if (job.client) {
+                  <span>{{ language.t(ui.labels.via) }} {{ job.client }}</span>
+                }
+                <span>{{ language.t(job.location) }}</span>
+              </p>
+              <p class="record__summary">{{ language.t(job.summary) }}</p>
+              <ul class="record__highlights">
+                @for (highlight of language.tl(job.highlights); track highlight) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+              <ul class="record__stack">
+                @for (tech of job.stack; track tech) {
+                  <li>{{ tech }}</li>
+                }
+              </ul>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="chapter" id="education">
+    <div class="shell">
+      <div class="chapter__head">
+        <h2 class="chapter__title">{{ language.t(ui.sections.education) }}</h2>
+        <p class="chapter__lead">{{ language.t(ui.sections.educationLead) }}</p>
+      </div>
+
+      <ul class="diplomas">
+        @for (item of profile.education; track item.id) {
+          <li class="diploma">
+            <img [src]="item.logo" [alt]="item.institution" loading="lazy" />
+            <span class="diploma__degree">{{ language.t(item.degree) }}</span>
+            <h3>{{ language.t(item.field) }}</h3>
+            <p>{{ item.institution }}</p>
+            <span class="diploma__place">
+              {{ item.period }} · {{ language.t(item.location) }}
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="chapter chapter--tint" id="skills">
+    <div class="shell">
+      <div class="chapter__head">
+        <h2 class="chapter__title">{{ language.t(ui.sections.skills) }}</h2>
+        <p class="chapter__lead">{{ language.t(ui.sections.skillsLead) }}</p>
+      </div>
+
+      <div class="craft">
+        @for (group of profile.skills; track group.id) {
+          <article class="craft__row">
+            <div class="craft__label">
+              <h3>{{ language.t(group.label) }}</h3>
+              <p>{{ language.t(group.blurb) }}</p>
+            </div>
+            <ul class="craft__logos">
+              @for (tech of group.items; track tech.name) {
+                <li>
+                  @if (tech.logo) {
+                    <img [src]="tech.logo" [alt]="tech.name" loading="lazy" />
+                  } @else {
+                    <i class="craft__icon" [class]="tech.icon" aria-hidden="true"></i>
+                  }
+                  <span>{{ tech.name }}</span>
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="contact">
+    <div class="shell">
+      <div class="chapter__head">
+        <h2 class="chapter__title">{{ language.t(ui.sections.contact) }}</h2>
+        <p class="chapter__lead">{{ language.t(ui.sections.contactLead) }}</p>
+      </div>
+
+      <div class="reach">
+        <p class="reach__statement">{{ language.t(ui.contact.statement) }}</p>
+        <p class="reach__intro">{{ language.t(ui.contact.intro) }}</p>
+        <a class="pill" [href]="'mailto:' + profile.email">
+          {{ language.t(ui.contact.cta) }}
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <ul class="reach__links">
+          @for (social of profile.socials; track social.id) {
+            <li>
+              <a [href]="social.url" target="_blank" rel="noopener">
+                <i [class]="social.icon" aria-hidden="true"></i>
+                <span class="reach__label">{{ social.label }}</span>
+                <span class="reach__handle">{{ social.handle }}</span>
+              </a>
+            </li>
+          }
+          <li>
+            <a [href]="profile.cvUrl" download>
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+              <span class="reach__label">{{ language.t(ui.labels.resume) }}</span>
+              <span class="reach__handle">PDF</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="shell colophon__inner">
+    <span>&copy; {{ year }} {{ profile.name }}. {{ language.t(ui.footer.rights) }}</span>
+    <span>{{ language.t(ui.footer.builtWith) }}</span>
+  </div>
+</footer>

@@ -1,0 +1,99 @@
+:host {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-alt);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.dock__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dock__caption {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  padding-left: 2px;
+}
+
+.dock__themes,
+.dock__langs {
+  display: flex;
+  gap: 4px;
+}
+
+.dock__theme,
+.dock__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    color: var(--text);
+    background: var(--surface-strong);
+  }
+
+  &.is-active {
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.dock__lang {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.dock__divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border);
+}
+
+@media (max-width: 860px) {
+  :host {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .dock {
+    gap: 10px;
+    padding: 8px 10px;
+  }
+
+  .dock__caption {
+    display: none;
+  }
+
+  .dock__theme-name {
+    display: none;
+  }
+
+  .dock__theme {
+    padding: 8px 10px;
+  }
+}

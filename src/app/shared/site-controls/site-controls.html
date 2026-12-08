@@ -1,0 +1,39 @@
+<div class="dock" role="group" [attr.aria-label]="language.t(ui.labels.theme)">
+  <div class="dock__group">
+    <span class="dock__caption">{{ language.t(ui.labels.theme) }}</span>
+    <div class="dock__themes">
+      @for (item of themes; track item) {
+        <button
+          type="button"
+          class="dock__theme"
+          [class.is-active]="theme() === item"
+          [attr.aria-pressed]="theme() === item"
+          [title]="themeLabel(item)"
+          (click)="selectTheme(item)"
+        >
+          <i [class]="icons[item]" aria-hidden="true"></i>
+          <span class="dock__theme-name">{{ themeLabel(item) }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="dock__divider" aria-hidden="true"></div>
+
+  <div class="dock__group">
+    <span class="dock__caption">{{ language.t(ui.labels.language) }}</span>
+    <div class="dock__langs">
+      @for (item of langs; track item) {
+        <button
+          type="button"
+          class="dock__lang"
+          [class.is-active]="language.lang() === item"
+          [attr.aria-pressed]="language.lang() === item"
+          (click)="language.set(item)"
+        >
+          {{ item.toUpperCase() }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
