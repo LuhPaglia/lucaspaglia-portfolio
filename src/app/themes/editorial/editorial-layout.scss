@@ -324,13 +324,11 @@
   gap: 8px;
 
   img {
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: #fff;
+    width: auto;
+    height: auto;
+    max-width: 148px;
+    max-height: 56px;
     object-fit: contain;
-    padding: 4px;
   }
 }
 
@@ -350,6 +348,42 @@
 .record__summary {
   margin-top: 18px;
   color: var(--text-muted);
+}
+
+.record__engagements {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.record__engagement {
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.record__engagement-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  img {
+    width: auto;
+    height: auto;
+    max-width: 92px;
+    max-height: 29px;
+    object-fit: contain;
+  }
+
+  h4 {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+}
+
+.record__function {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--text-subtle);
 }
 
 .record__highlights {
@@ -406,10 +440,12 @@
   }
 
   img {
-    width: 46px;
-    height: 46px;
+    width: auto;
+    height: auto;
+    max-width: 176px;
+    max-height: 76px;
     object-fit: contain;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
 
   h3 {
@@ -705,6 +741,21 @@
   .record__title {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .record__logos img {
+    max-width: 108px;
+    max-height: 40px;
+  }
+
+  .record__engagement-head img {
+    max-width: 78px;
+    max-height: 24px;
+  }
+
+  .diploma img {
+    max-width: 128px;
+    max-height: 52px;
   }
 
   .colophon__inner {

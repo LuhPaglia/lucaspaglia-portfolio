@@ -13,6 +13,18 @@ export interface TechBadge {
   icon?: string;
 }
 
+/** A client engagement inside one employment, each with its own function. */
+export interface ExperienceEngagement {
+  id: string;
+  client: string;
+  logo?: string;
+  /** Marks the engagement that is active now. */
+  current?: boolean;
+  role: I18nText;
+  highlights: I18nList;
+  stack: string[];
+}
+
 export interface ExperienceItem {
   id: string;
   company: string;
@@ -27,6 +39,8 @@ export interface ExperienceItem {
   summary: I18nText;
   highlights: I18nList;
   stack: string[];
+  /** When set, the job is shown as separate client topics instead of one bullet list. */
+  engagements?: ExperienceEngagement[];
 }
 
 export interface EducationItem {
@@ -62,18 +76,176 @@ export interface SocialLink {
 
 const CAREER_START_YEAR = 2018;
 
+
+
 const careerYears = new Date().getFullYear() - CAREER_START_YEAR;
+
+const experience: ExperienceItem[] = [
+    {
+      id: 'sysmap',
+      company: 'SysMap Solutions',
+      logos: ['img/sysmap.png'],
+      role: {
+        pt: 'Engenheiro de Software — Backend Java',
+        en: 'Software Engineer — Java Backend',
+      },
+      start: '2022-08',
+      end: null,
+      location: { pt: 'Remoto', en: 'Remote' },
+      summary: {
+        pt: 'Engenheiro de software na SysMap, em telecomunicações, com atuações distintas na Vivo e na Claro.',
+        en: 'Software engineer at SysMap in telecommunications, with distinct work at Vivo and at Claro.',
+      },
+      highlights: { pt: [], en: [] },
+      stack: ['Java 21', 'Spring Boot', 'Maven', 'Azure DevOps', 'Git'],
+      engagements: [
+        {
+          id: 'vivo',
+          client: 'Vivo',
+          logo: 'img/vivo.png',
+          current: true,
+          role: {
+            pt: 'Microsserviços Java e entrega corporativa',
+            en: 'Java microservices and enterprise delivery',
+          },
+          highlights: {
+            pt: [
+              'Desenvolvo e mantenho microsserviços em Java 21 e Spring Boot para fluxos de gestão de serviços de telecomunicações, incluindo serviços de gestão de squads no ambiente HÉRCULES.',
+              'Analiso requisitos de negócio, contratos de serviço e o comportamento das integrações para implementar mudanças de backend sustentáveis em aplicações corporativas.',
+              'Trabalho com parent POMs do Maven, dependências corporativas, configuração de repositório, Git e Azure DevOps, e investigo falhas de build e de resolução de dependências.',
+              'Colaboro com engenharia e QA no planejamento da implementação, code review, testes, investigação de defeitos e entrega.',
+            ],
+            en: [
+              'Develop and maintain Java 21 and Spring Boot microservices for telecommunications service-management workflows, including squad-management services within the HÉRCULES environment.',
+              'Analyze business requirements, service contracts and integration behavior to implement maintainable backend changes across enterprise applications.',
+              'Work with Maven parent POMs, enterprise dependencies, repository configuration, Git and Azure DevOps; troubleshoot build and dependency-resolution issues.',
+              'Collaborate with engineering and QA teams on implementation planning, peer reviews, testing, defect investigation and delivery.',
+            ],
+          },
+          stack: ['Java 21', 'Spring Boot', 'Maven', 'Azure DevOps', 'Git'],
+        },
+        {
+          id: 'claro',
+          client: 'Claro',
+          logo: 'img/claro.png',
+          role: {
+            pt: 'BFF do Digital Flex, CRM e integrações corporativas',
+            en: 'Digital Flex BFF, CRM and enterprise integrations',
+          },
+          highlights: {
+            pt: [
+              'Desenvolvi e mantive microsserviços Java/Spring Boot e serviços Backend for Frontend (BFF) para o CRM e os fluxos digitais de cliente do Claro Flex.',
+              'Implementei integrações de API REST com OpenFeign e Apache Camel, tratando contratos downstream, mapeamento de request e response, validação e regras de negócio.',
+              'Contribuí com serviços internos de autorização OAuth e integrações de dados de consumo de internet, voz e SMS.',
+              'Investiguei problemas de persistência com Hibernate/JPA e SQL envolvendo sintaxe de query, binding de parâmetros, transformações de data e consistência dos dados.',
+              'Desenvolvi a geração de PDF de contrato com Thymeleaf e Flying Saucer/iTextRenderer, com conteúdo dinâmico, imagens, cabeçalhos e paginação.',
+              'Apoiei troubleshooting, testes automatizados, code reviews e correções de produção nos ambientes de desenvolvimento e homologação.',
+            ],
+            en: [
+              'Developed and maintained Java/Spring Boot microservices and Backend for Frontend (BFF) services supporting CRM and Claro Flex digital customer workflows.',
+              'Implemented REST API integrations with OpenFeign and Apache Camel, handling downstream service contracts, request/response mappings, validation and business rules.',
+              'Contributed to internal OAuth authorization services and integrations supporting internet, voice and SMS consumption data.',
+              'Investigated Hibernate/JPA and SQL persistence issues involving query syntax, parameter binding, date transformations and data consistency.',
+              'Developed contract PDF generation using Thymeleaf and Flying Saucer/iTextRenderer, including dynamic content, image resources, headers and pagination.',
+              'Supported application troubleshooting, automated testing, code reviews and production fixes across development and staging environments.',
+            ],
+          },
+          stack: [
+            'Java',
+            'Spring Boot',
+            'OpenFeign',
+            'Apache Camel',
+            'Hibernate/JPA',
+            'OAuth',
+            'Thymeleaf',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'zflow',
+      company: 'zFlow',
+      logos: ['img/zflow.png'],
+      role: { pt: 'Desenvolvedor Backend', en: 'Backend Developer' },
+      start: '2021-05',
+      end: '2022-07',
+      location: { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' },
+      summary: {
+        pt: 'APIs REST em Java/Spring para financiamento automotivo e integrações com terceiros, com persistência em MongoDB, Apache Camel, Docker e AWS CodeBuild.',
+        en: 'Java/Spring REST APIs for automotive financing and third-party integrations, with MongoDB persistence, Apache Camel, Docker and AWS CodeBuild.',
+      },
+      highlights: {
+        pt: [
+          'Desenhei e mantive APIs REST em Java/Spring para fluxos de financiamento automotivo e integrações com terceiros, implementando a lógica de negócio no backend e a persistência em MongoDB.',
+          'Usei Apache Camel para integração entre serviços e mantive ambientes Docker e pipelines no AWS CodeBuild para builds e entregas reproduzíveis.',
+        ],
+        en: [
+          'Designed and maintained Java/Spring REST APIs for automotive financing workflows and third-party integrations, implementing backend business logic and MongoDB persistence.',
+          'Used Apache Camel for service-to-service integration and maintained Docker environments and AWS CodeBuild pipelines for repeatable builds and delivery.',
+        ],
+      },
+      stack: ['Java', 'Spring', 'REST APIs', 'MongoDB', 'Apache Camel', 'Docker', 'AWS CodeBuild'],
+    },
+    {
+      id: 'quod',
+      company: 'Quod',
+      logos: ['img/quod.png'],
+      role: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
+      start: '2020-03',
+      end: '2021-05',
+      location: { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' },
+      summary: {
+        pt: 'Microsserviços Java/Spring e APIs REST para serviços de negócio e integrações corporativas, com frontend em React e ambientes na AWS.',
+        en: 'Java/Spring microservices and REST APIs for business services and enterprise integrations, with a React frontend and AWS-hosted environments.',
+      },
+      highlights: {
+        pt: [
+          'Desenvolvi microsserviços Java/Spring e APIs REST para serviços de negócio e integrações entre aplicações corporativas.',
+          'Implementei funcionalidades de frontend em React integradas às APIs de backend e apoiei ambientes hospedados na AWS, testes, code reviews e a entrega ágil.',
+        ],
+        en: [
+          'Developed Java/Spring microservices and REST APIs for business services and enterprise application integrations.',
+          'Implemented React frontend features integrated with backend APIs; supported AWS-hosted environments, testing, code reviews and Agile delivery.',
+        ],
+      },
+      stack: ['Java', 'Spring', 'REST APIs', 'React', 'AWS', 'Microservices'],
+    },
+    {
+      id: 'visualmix',
+      company: 'Visual Mix',
+      logos: ['img/visualmix.png'],
+      role: { pt: 'Desenvolvedor Backend', en: 'Backend Developer' },
+      start: '2018-08',
+      end: '2020-02',
+      location: { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' },
+      summary: {
+        pt: 'Serviços backend em Java e integrações REST ligando aplicações legadas em VB6 a componentes corporativos modernos, com Oracle, PostgreSQL e SQL Server.',
+        en: 'Java backend services and REST integrations connecting legacy VB6 applications to modern enterprise components, across Oracle, PostgreSQL and SQL Server.',
+      },
+      highlights: {
+        pt: [
+          'Desenvolvi serviços backend em Java e integrações REST conectando aplicações legadas em VB6 a componentes corporativos modernos.',
+          'Implementei acesso a dados SQL e lógica de integração em Oracle, PostgreSQL e SQL Server, traduzindo requisitos do cliente em soluções técnicas.',
+        ],
+        en: [
+          'Developed Java backend services and REST integrations connecting legacy VB6 applications with modern enterprise components.',
+          'Implemented SQL data access and integration logic across Oracle, PostgreSQL and SQL Server; translated customer requirements into technical solutions.',
+        ],
+      },
+      stack: ['Java', 'VB6', 'REST APIs', 'Oracle', 'PostgreSQL', 'SQL Server'],
+    },
+];
 
 export const profile = {
   name: 'Lucas Paglia',
   initials: 'LP',
   headline: {
-    pt: 'Engenheiro de Software Sênior',
-    en: 'Senior Software Engineer',
+    pt: 'Engenheiro Backend Java Sênior',
+    en: 'Senior Java Backend Engineer',
   } satisfies I18nText,
   tagline: {
-    pt: 'Backend Java · Spring Boot · Microsserviços · AWS',
-    en: 'Backend Java · Spring Boot · Microservices · AWS',
+    pt: 'Telecom e serviços financeiros',
+    en: 'Telecom and financial services',
   } satisfies I18nText,
   location: {
     pt: 'São Paulo, SP — Brasil',
@@ -87,8 +259,8 @@ export const profile = {
   years: careerYears,
 
   summary: {
-    pt: `Engenheiro de Software Sênior especializado em backend, com mais de ${careerYears} anos de experiência projetando, construindo e mantendo sistemas escaláveis. Domínio de Java, Spring Boot, microsserviços, APIs REST e GraphQL, AWS e bancos SQL e NoSQL. Atuo na construção de serviços confiáveis, na otimização de aplicações e bancos de dados e em times ágeis e colaborativos, incluindo desenvolvimento assistido por IA com Cursor, Claude, ChatGPT e GitHub Copilot.`,
-    en: `Senior Software Engineer specialized in backend development with ${careerYears}+ years of experience designing, building and maintaining scalable software systems. Strong expertise in Java, Spring Boot, microservices, REST and GraphQL APIs, AWS, and SQL and NoSQL databases. I build reliable backend services, optimize applications and databases, and work in collaborative Agile environments, including AI-assisted development with Cursor, Claude, ChatGPT and GitHub Copilot.`,
+    pt: `Engenheiro de Software Sênior com mais de ${careerYears} anos de experiência no desenvolvimento de aplicações backend corporativas, APIs REST, microsserviços e integrações distribuídas. Forte atuação em Java 8–21, incluindo Java 17 e desenvolvimento atual com Java 21, Spring Boot, bancos relacionais e NoSQL, AWS e aplicações em containers. Experiência técnica com frameworks de IA agêntica, integração de LLMs e serviços de AI/ML. Atuação em telecomunicações e serviços financeiros, do desenho da solução e da implementação a testes, CI/CD e suporte em produção.`,
+    en: `Senior Software Engineer with ${careerYears}+ years of experience developing enterprise backend applications, REST APIs, microservices and distributed integrations. Strong background in Java 8–21, including Java 17 and current development with Java 21, Spring Boot, relational and NoSQL databases, AWS and containerized applications. Technical experience with agentic AI frameworks, LLM integration and AI/ML services. Experienced in telecommunications and financial services, from solution design and implementation to testing, CI/CD and production support.`,
   } satisfies I18nText,
 
   stats: [
@@ -97,12 +269,12 @@ export const profile = {
       label: { pt: 'anos de experiência', en: 'years of experience' },
     },
     {
-      value: '4',
-      label: { pt: 'empresas e projetos', en: 'companies & projects' },
+      value: 'Vivo · Claro',
+      label: { pt: 'telecom em produção', en: 'telecom in production' },
     },
     {
-      value: '5',
-      label: { pt: 'bancos de dados em produção', en: 'databases in production' },
+      value: 'Java 21',
+      label: { pt: 'Java atual em produção', en: 'current production Java' },
     },
   ] satisfies StatItem[],
 
@@ -130,134 +302,13 @@ export const profile = {
     },
   ] satisfies SocialLink[],
 
-  experience: [
-    {
-      id: 'sysmap',
-      company: 'SysMap Solutions',
-      client: 'Claro',
-      logos: ['img/sysmap.png', 'img/claro.png'],
-      role: { pt: 'Engenheiro de Software', en: 'Software Engineer' },
-      start: '2022-08',
-      end: null,
-      location: { pt: 'Remoto', en: 'Remote' },
-      summary: {
-        pt: 'Projeto e mantenho aplicações backend em Java e Spring Boot que sustentam sistemas de produção escaláveis e confiáveis, com entrega contínua em time ágil.',
-        en: 'I design and maintain backend applications in Java and Spring Boot that support scalable, reliable production systems, delivering continuously within an Agile team.',
-      },
-      highlights: {
-        pt: [
-          'Projeto e mantenho aplicações backend com Java e Spring Boot em sistemas de produção escaláveis.',
-          'Desenvolvo e mantenho APIs REST e microsserviços.',
-          'Colaboro com times ágeis no levantamento de requisitos, implementação, testes e entrega.',
-          'Otimizo operações de banco de dados e componentes backend para melhorar performance e manutenibilidade.',
-          'Sustento qualidade de código e práticas de entrega por meio de pipelines de CI/CD.',
-        ],
-        en: [
-          'Design and maintain backend applications with Java and Spring Boot in scalable production systems.',
-          'Develop and maintain REST APIs and microservices.',
-          'Collaborate with Agile teams on requirements, implementation, testing and delivery.',
-          'Optimize database operations and backend components to improve performance and maintainability.',
-          'Support code quality and delivery practices through CI/CD pipelines.',
-        ],
-      },
-      stack: ['Java', 'Spring Boot', 'AWS', 'SQL', 'REST APIs', 'Microservices', 'CI/CD'],
-    },
-    {
-      id: 'zflow',
-      company: 'zFlow',
-      client: 'Itaú',
-      logos: ['img/zflow.jpeg', 'img/itau.png'],
-      role: { pt: 'Desenvolvedor Back End', en: 'Back End Developer' },
-      start: '2021-05',
-      end: '2022-07',
-      location: { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' },
-      summary: {
-        pt: 'Desenvolvi APIs de financiamento em Java e Spring, com integrações entre aplicações e processos de entrega automatizados.',
-        en: 'Built financing APIs in Java and Spring, with application integrations and automated delivery processes.',
-      },
-      highlights: {
-        pt: [
-          'Desenvolvi APIs de financiamento no backend com Java e Spring.',
-          'Construí e mantive APIs REST que suportavam integrações entre aplicações.',
-          'Trabalhei com MongoDB para a gestão dos dados do backend.',
-          'Mantive workflows no AWS CodeBuild e apoiei processos de entrega automatizada.',
-          'Containerizei aplicações e fluxos de desenvolvimento com Docker.',
-        ],
-        en: [
-          'Developed backend financing APIs using Java and Spring.',
-          'Built and maintained REST APIs supporting application integrations.',
-          'Worked with MongoDB for backend data management.',
-          'Maintained AWS CodeBuild workflows and supported automated delivery processes.',
-          'Containerized applications and development workflows using Docker.',
-        ],
-      },
-      stack: ['Java', 'Spring', 'MongoDB', 'AWS', 'Docker', 'REST APIs'],
-    },
-    {
-      id: 'quod',
-      company: 'Quod',
-      logos: ['img/quod.png'],
-      role: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
-      start: '2020-03',
-      end: '2021-05',
-      location: { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' },
-      summary: {
-        pt: 'Atuei em microsserviços backend de uma fintech de dados de crédito, também entregando funcionalidades de front end em React quando o produto exigia.',
-        en: 'Worked on backend microservices for a credit data fintech, also delivering React front end features when the product required it.',
-      },
-      highlights: {
-        pt: [
-          'Desenvolvi microsserviços backend com Java e Spring.',
-          'Mantive a infraestrutura AWS que sustentava os serviços da aplicação.',
-          'Participei de code reviews e das atividades de entrega ágil.',
-          'Desenvolvi funcionalidades de front end em React conforme a necessidade do produto.',
-        ],
-        en: [
-          'Developed backend microservices using Java and Spring.',
-          'Maintained AWS infrastructure supporting application services.',
-          'Participated in code reviews and Agile delivery activities.',
-          'Developed React-based front end features when required by the product.',
-        ],
-      },
-      stack: ['Java', 'Spring', 'AWS', 'Microservices', 'React'],
-    },
-    {
-      id: 'visualmix',
-      company: 'Visual Mix',
-      logos: ['img/visualmix.jpeg'],
-      role: { pt: 'Desenvolvedor Back End', en: 'Back End Developer' },
-      start: '2018-08',
-      end: '2020-02',
-      location: { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' },
-      summary: {
-        pt: 'Desenvolvi integrações backend em Java e VB6, conectando sistemas externos ao CRM do cliente e falando diretamente com ele para alinhar requisitos.',
-        en: 'Built backend integrations in Java and VB6, connecting external systems to the client’s CRM and speaking directly with them to align requirements.',
-      },
-      highlights: {
-        pt: [
-          'Desenvolvi integrações backend com Java e VB6.',
-          'Criei e mantive APIs REST.',
-          'Trabalhei com bancos Oracle, PostgreSQL e SQL Server.',
-          'Implementei funcionalidades e integrações a partir dos requisitos de negócio.',
-          'Conversei diretamente com clientes para esclarecer requisitos e apoiar a entrega.',
-        ],
-        en: [
-          'Developed backend integrations using Java and VB6.',
-          'Created and maintained REST APIs.',
-          'Worked with Oracle, PostgreSQL and SQL Server databases.',
-          'Implemented backend features and integrations based on business requirements.',
-          'Communicated with clients to clarify requirements and support delivery.',
-        ],
-      },
-      stack: ['Java', 'Spring', 'REST APIs', 'Oracle', 'PostgreSQL', 'SQL Server'],
-    },
-  ] satisfies ExperienceItem[],
+  experience,
 
   education: [
     {
       id: 'tamwood',
       institution: 'Tamwood Careers College',
-      logo: 'img/tamwood.jpeg',
+      logo: 'img/tamwood.png',
       degree: { pt: 'Certificado · Co-op', en: 'Certificate · Co-op' },
       field: { pt: 'Desenvolvimento Web', en: 'Web Development' },
       period: '2022 – 2023',
@@ -278,8 +329,8 @@ export const profile = {
     {
       id: 'fatec',
       institution: 'Fatec Carapicuíba',
-      logo: 'img/fatec.jpeg',
-      degree: { pt: 'Graduação', en: 'Degree' },
+      logo: 'img/fatec.png',
+      degree: { pt: 'Graduação tecnológica', en: 'Technology Degree' },
       field: {
         pt: 'Tecnologia em Jogos Digitais',
         en: 'Technology in Digital Games',
@@ -291,89 +342,56 @@ export const profile = {
 
   skills: [
     {
-      id: 'backend',
-      label: { pt: 'Back End', en: 'Back End' },
+      id: 'production',
+      label: { pt: 'Em produção', en: 'In production' },
       icon: 'fa-solid fa-server',
       blurb: {
-        pt: 'Onde passo a maior parte do tempo: APIs, microsserviços e performance.',
-        en: 'Where I spend most of my time: APIs, microservices and performance.',
+        pt: 'O que sustenta os serviços na Vivo, na Claro, na Quod, na zFlow e na Visual Mix.',
+        en: 'What runs the services at Vivo, Claro, Quod, zFlow and Visual Mix.',
       },
       items: [
-        { name: 'Java', logo: 'img/java.png' },
+        { name: 'Java 21', logo: 'img/java.png' },
         { name: 'Spring Boot', logo: 'img/spring-boot.png' },
-        { name: 'Spring WebFlux', logo: 'img/sprinfoficial.png' },
-        { name: 'Hibernate', icon: 'fa-solid fa-layer-group' },
         { name: 'REST APIs', icon: 'fa-solid fa-plug' },
-        { name: 'GraphQL', icon: 'fa-solid fa-circle-nodes' },
-        { name: 'Microservices', icon: 'fa-solid fa-cubes' },
-      ],
-    },
-    {
-      id: 'database',
-      label: { pt: 'Bancos de Dados', en: 'Databases' },
-      icon: 'fa-solid fa-database',
-      blurb: {
-        pt: 'SQL e NoSQL, da modelagem à otimização de consultas.',
-        en: 'SQL and NoSQL, from modelling to query tuning.',
-      },
-      items: [
-        { name: 'MongoDB', logo: 'img/mongo.png' },
+        { name: 'Hibernate/JPA', icon: 'fa-solid fa-layer-group' },
+        { name: 'OpenFeign', icon: 'fa-solid fa-share-nodes' },
+        { name: 'Apache Camel', icon: 'fa-solid fa-route' },
         { name: 'PostgreSQL', logo: 'img/postgres.png' },
-        { name: 'MySQL', logo: 'img/mysql.png' },
         { name: 'Oracle', logo: 'img/oracle.png' },
-        { name: 'SQL Server', logo: 'img/sqlserverm.png' },
-      ],
-    },
-    {
-      id: 'cloud',
-      label: { pt: 'Cloud e DevOps', en: 'Cloud & DevOps' },
-      icon: 'fa-solid fa-cloud',
-      blurb: {
-        pt: 'Containers, pipelines e infraestrutura para colocar tudo em produção.',
-        en: 'Containers, pipelines and infrastructure to get everything to production.',
-      },
-      items: [
+        { name: 'MongoDB', logo: 'img/mongo.png' },
         { name: 'AWS', logo: 'img/aws.png' },
         { name: 'Docker', logo: 'img/docker.webp' },
-        { name: 'CI/CD', icon: 'fa-solid fa-arrows-rotate' },
-        { name: 'Git', logo: 'img/git.png' },
+        { name: 'Azure DevOps', icon: 'fa-solid fa-infinity' },
       ],
     },
     {
-      id: 'ai',
-      label: {
-        pt: 'Desenvolvimento com IA',
-        en: 'AI-Assisted Development',
-      },
-      icon: 'fa-solid fa-wand-magic-sparkles',
+      id: 'delivery',
+      label: { pt: 'Também na entrega', en: 'Also in delivery' },
+      icon: 'fa-solid fa-boxes-stacked',
       blurb: {
-        pt: 'Ferramentas de IA integradas ao fluxo de trabalho do dia a dia.',
-        en: 'AI tooling wired into the day-to-day workflow.',
+        pt: 'Build, outros bancos e a tela, quando o produto pede.',
+        en: 'Build, other databases, and the screen, when the product needs them.',
       },
       items: [
-        { name: 'Cursor', icon: 'fa-solid fa-i-cursor' },
-        { name: 'Claude', icon: 'fa-solid fa-brain' },
-        { name: 'ChatGPT', icon: 'fa-solid fa-comments' },
-        { name: 'GitHub Copilot', icon: 'fa-brands fa-github' },
+        { name: 'Maven', icon: 'fa-solid fa-feather' },
+        { name: 'React', icon: 'fa-brands fa-react' },
+        { name: 'SQL Server', logo: 'img/sqlserverm.png' },
+        { name: 'MySQL', logo: 'img/mysql.png' },
       ],
     },
     {
-      id: 'practices',
-      label: {
-        pt: 'Práticas de Desenvolvimento',
-        en: 'Development Practices',
-      },
-      icon: 'fa-solid fa-compass-drafting',
+      id: 'llm',
+      label: { pt: 'Integração com LLMs', en: 'LLM integration' },
+      icon: 'fa-solid fa-robot',
       blurb: {
-        pt: 'Como o trabalho acontece, não só com o que é feito.',
-        en: 'How the work gets done, not just what it is built with.',
+        pt: 'Experiência de integração no backend. Não é o sistema em produção nas teles.',
+        en: 'Integration experience on the backend. Not the system in production at the telecoms.',
       },
       items: [
-        { name: 'Code Reviews', icon: 'fa-solid fa-code-pull-request' },
-        { name: 'Technical Design', icon: 'fa-solid fa-compass-drafting' },
-        { name: 'Agile', icon: 'fa-solid fa-arrows-spin' },
-        { name: 'Testing', icon: 'fa-solid fa-vial-circle-check' },
-        { name: 'Documentation', icon: 'fa-solid fa-book' },
+        { name: 'Spring AI', icon: 'fa-solid fa-leaf' },
+        { name: 'LangChain4j', icon: 'fa-solid fa-link' },
+        { name: 'OpenAI API', icon: 'fa-solid fa-comments' },
+        { name: 'Amazon Bedrock', icon: 'fa-solid fa-cube' },
       ],
     },
   ] satisfies SkillGroup[],
@@ -386,7 +404,7 @@ export const profile = {
     {
       name: { pt: 'Inglês', en: 'English' },
       level: {
-        pt: 'Profissional',
+        pt: 'Proficiência profissional',
         en: 'Professional working proficiency',
       },
     },

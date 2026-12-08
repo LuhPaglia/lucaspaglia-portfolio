@@ -452,12 +452,16 @@
   gap: 8px;
 
   img {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
-    background: #fff;
+    width: auto;
+    height: auto;
+    max-width: 156px;
+    max-height: 60px;
     object-fit: contain;
-    padding: 6px;
+  }
+
+  img[src$='sysmap.png'] {
+    /* Black wordmark: flip luminance so it stays readable on the dark theme. */
+    filter: invert(1) hue-rotate(180deg);
   }
 }
 
@@ -514,6 +518,47 @@
   margin-top: 16px;
   font-size: 0.95rem;
   color: var(--text-muted);
+}
+
+.role__engagements {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.role__engagement {
+  padding: 18px 18px 4px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.role__engagement-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  img {
+    width: auto;
+    height: auto;
+    max-width: 92px;
+    max-height: 29px;
+    object-fit: contain;
+  }
+
+  h4 {
+    font-size: 1.05rem;
+  }
+
+  .role__live {
+    margin-left: auto;
+  }
+}
+
+.role__function {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: var(--text-subtle);
 }
 
 .role__highlights {
@@ -574,13 +619,17 @@
   }
 
   img {
-    width: 54px;
-    height: 54px;
-    border-radius: 15px;
-    background: #fff;
+    width: auto;
+    height: auto;
+    max-width: 176px;
+    max-height: 76px;
     object-fit: contain;
-    padding: 7px;
     margin-bottom: 20px;
+
+    &[src$='usp.png'],
+    &[src$='fatec.png'] {
+      filter: invert(1) hue-rotate(180deg);
+    }
   }
 
   h3 {
@@ -687,20 +736,16 @@
   }
 
   img {
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
-    /* Several brand logos are dark, so they need a light plate to stay legible. */
-    padding: 2px;
-    border-radius: 6px;
-    background: #fff;
   }
 
   .tile__tech-icon {
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
     font-size: 15px;
     color: var(--accent-2);
   }
@@ -739,6 +784,7 @@
   gap: 10px;
   font-size: 0.92rem;
   color: var(--text-subtle);
+  text-decoration: none;
 }
 
 .talk__links {
@@ -866,6 +912,21 @@
 
   .opening {
     padding-top: 56px;
+  }
+
+  .role__logos img {
+    max-width: 108px;
+    max-height: 42px;
+  }
+
+  .role__engagement-head img {
+    max-width: 78px;
+    max-height: 24px;
+  }
+
+  .school img {
+    max-width: 128px;
+    max-height: 52px;
   }
 
   .block {

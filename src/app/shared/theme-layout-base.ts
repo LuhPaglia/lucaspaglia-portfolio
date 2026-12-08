@@ -18,6 +18,7 @@ export abstract class ThemeLayoutBase {
   ] as const;
 
   protected readonly currentRole = profile.experience[0];
+  protected readonly linkedin = profile.socials.find((item) => item.id === 'linkedin')!;
 
   protected period(item: ExperienceItem): string {
     const start = this.language.month(item.start);

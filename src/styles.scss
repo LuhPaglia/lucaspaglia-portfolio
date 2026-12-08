@@ -55,6 +55,12 @@
   --display-tracking: -0.02em;
 }
 
+/* Fraunces turns on a "wonk" alternate at display size. Its J is drawn as a
+   stem plus a separate hook, so the letter looks broken. Pin that axis off. */
+[data-theme='editorial'] :is(h1, h2, h3, h4, .masthead__word, .facts__item dd, .reach__statement, .prose__body::first-letter) {
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+}
+
 [data-theme='glass'] {
   --bg: #0b1020;
   --bg-alt: #141a35;

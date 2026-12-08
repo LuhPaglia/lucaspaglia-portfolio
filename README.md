@@ -1,80 +1,71 @@
-# Portfólio — Lucas Paglia
+# Portfolio — Lucas Paglia
 
-Site pessoal em Angular 22, com três templates visuais intercambiáveis e conteúdo
-bilíngue (português e inglês).
+Personal site built with Angular 22. It has three interchangeable visual templates and bilingual content (Portuguese and English).
 
-## Rodando o projeto
+## Running the project
 
 ```bash
 npm install
 npm start          # http://localhost:4200
-npm run build      # gera dist/lucaspaglia-portfolio
+npm run build      # writes dist/lucaspaglia-portfolio/browser
 ```
 
 ## Templates
 
-Há três landing pages completas. A troca é feita pelo painel flutuante no canto
-inferior direito.
+There are three complete landing pages. Switch them from the floating panel in the bottom-right corner.
 
-| Template    | Identidade visual                                                |
-| ----------- | ---------------------------------------------------------------- |
-| `editorial` | Claro, tipografia serifada, réguas de 1px, ritmo de revista      |
-| `terminal`  | Fundo escuro, acentos em teal/violeta, janela de código, timeline |
-| `glass`     | Gradientes, cards de vidro fosco, grid bento                     |
+| Template    | Visual identity                                                      |
+| ----------- | -------------------------------------------------------------------- |
+| `editorial` | Light, serif type, 1px rules, magazine rhythm                        |
+| `terminal`  | Dark background, teal/violet accents, code window, timeline          |
+| `glass`     | Gradients, frosted glass cards, bento grid                           |
 
-Toda visita começa no `editorial` e em inglês — a escolha feita no painel vale
-apenas para a sessão, nada é guardado no navegador. Os padrões ficam em
-`DEFAULT_THEME` (`theme.service.ts`) e `DEFAULT_LANG` (`language.service.ts`).
+Every visit starts on `editorial` and in English. The panel choice lasts for the session only; nothing is stored in the browser. The defaults live in `DEFAULT_THEME` (`theme.service.ts`) and `DEFAULT_LANG` (`language.service.ts`).
 
-Também é possível fixar um template e um idioma pela URL, útil para enviar um
-link já configurado:
+A template and a language can also be pinned in the URL, which is useful for sharing a link that is already configured:
 
 ```
 ?theme=editorial&lang=en
 ```
 
-## Onde editar o conteúdo
+## Where to edit the content
 
-Todo o texto do currículo — experiências, formação, skills, contato — mora em um
-único arquivo, sempre com as duas versões de idioma:
+All resume copy — experience, education, skills, contact — lives in one file, with both languages side by side:
 
 ```
 src/app/core/data/profile.ts
 ```
 
-Os textos de interface (menu, títulos de seção, botões) ficam em:
+Interface copy (menu, section titles, buttons) lives in:
 
 ```
 src/app/core/i18n/ui.ts
 ```
 
-Nenhum layout tem texto fixo: os três consomem esses dois arquivos, então uma
-atualização no CV aparece automaticamente nos três templates.
+No layout hardcodes that copy. All three templates read these two files, so a resume update shows up in every template.
 
-## Estrutura
+## Structure
 
 ```
 src/
   app/
     core/
-      data/profile.ts            conteúdo do CV (pt/en)
-      i18n/ui.ts                 textos de interface (pt/en)
-      services/theme.service.ts  template ativo (editorial por padrão)
-      services/language.service.ts  idioma ativo + formatação de datas
+      data/profile.ts               resume content (pt/en)
+      i18n/ui.ts                    interface copy (pt/en)
+      services/theme.service.ts     active template (editorial by default)
+      services/language.service.ts  active language and date formatting
     shared/
-      theme-layout-base.ts       dados compartilhados pelos layouts
-      site-controls/             painel de troca de template e idioma
+      theme-layout-base.ts          data shared by the layouts
+      site-controls/                template and language switcher
     themes/
       terminal/  editorial/  glass/
 public/
-  img/                           logos das empresas, tecnologias, avatar
-  files/cv-lucas-paglia.pdf      currículo para download
+  img/                              company logos, technology marks, avatar
+  files/cv-lucas-paglia.pdf         resume download
 ```
 
-## Notas
+## Notes
 
-- A foto fica em `public/img/avatar.png` e é exibida com recorte circular nos três
-  templates; para trocar, use uma imagem quadrada com o mesmo nome de arquivo.
-- `public/img/og-image.png` é a prévia usada quando o link é compartilhado.
-- Os anos de experiência são calculados a partir de `CAREER_START_YEAR` em
-  `profile.ts`, então não ficam desatualizados.
+- The photo is `public/img/avatar.png`. All three templates crop it into a circle. To replace it, use a square image with the same file name.
+- `public/img/og-image.png` is the preview shown when the link is shared.
+- Years of experience are calculated from `CAREER_START_YEAR` in `profile.ts`, so they do not go stale.

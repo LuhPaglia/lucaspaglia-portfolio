@@ -29,9 +29,9 @@
         <p class="opening__tagline">{{ language.t(profile.tagline) }}</p>
         <p class="opening__text">{{ language.t(ui.hero.intro) }}</p>
         <div class="opening__actions">
-          <a class="cta cta--gradient" href="#contact">
-            <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
-            {{ language.t(ui.hero.ctaContact) }}
+          <a class="cta cta--gradient" [href]="linkedin.url" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            {{ language.t(ui.hero.ctaLinkedIn) }}
           </a>
           <a class="cta cta--glass" [href]="profile.cvUrl" download>
             <i class="fa-solid fa-download" aria-hidden="true"></i>
@@ -131,19 +131,54 @@
             </p>
             <p class="role__period">{{ period(job) }} · {{ language.t(job.location) }}</p>
             <p class="role__summary">{{ language.t(job.summary) }}</p>
-            <ul class="role__highlights">
-              @for (highlight of language.tl(job.highlights); track highlight) {
-                <li>
-                  <i class="fa-solid fa-check" aria-hidden="true"></i>
-                  {{ highlight }}
-                </li>
-              }
-            </ul>
-            <ul class="role__stack">
-              @for (tech of job.stack; track tech) {
-                <li>{{ tech }}</li>
-              }
-            </ul>
+            @if (job.engagements) {
+              <div class="role__engagements">
+                @for (engagement of job.engagements; track engagement.id) {
+                  <section class="role__engagement">
+                    <div class="role__engagement-head">
+                      @if (engagement.logo) {
+                        <img [src]="engagement.logo" [alt]="engagement.client" />
+                      }
+                      <h4>{{ engagement.client }}</h4>
+                      @if (engagement.current) {
+                        <span class="role__live">
+                          <span class="role__live-dot"></span>
+                          {{ language.t(ui.labels.current) }}
+                        </span>
+                      }
+                    </div>
+                    <p class="role__function">{{ language.t(engagement.role) }}</p>
+                    <ul class="role__highlights">
+                      @for (highlight of language.tl(engagement.highlights); track highlight) {
+                        <li>
+                          <i class="fa-solid fa-check" aria-hidden="true"></i>
+                          {{ highlight }}
+                        </li>
+                      }
+                    </ul>
+                    <ul class="role__stack">
+                      @for (tech of engagement.stack; track tech) {
+                        <li>{{ tech }}</li>
+                      }
+                    </ul>
+                  </section>
+                }
+              </div>
+            } @else {
+              <ul class="role__highlights">
+                @for (highlight of language.tl(job.highlights); track highlight) {
+                  <li>
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    {{ highlight }}
+                  </li>
+                }
+              </ul>
+              <ul class="role__stack">
+                @for (tech of job.stack; track tech) {
+                  <li>{{ tech }}</li>
+                }
+              </ul>
+            }
           </article>
         }
       </div>
@@ -219,10 +254,10 @@
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             {{ profile.email }}
           </a>
-          <span class="talk__phone">
+          <a class="talk__phone" [href]="'tel:' + profile.phone.split(' ').join('')">
             <i class="fa-solid fa-phone" aria-hidden="true"></i>
             {{ profile.phone }}
-          </span>
+          </a>
         </article>
 
         <ul class="talk__links">
